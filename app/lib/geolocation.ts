@@ -1,5 +1,5 @@
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, isFirebaseConfigured } from './firebase';
 
 export interface LocationData {
   latitude: number;
@@ -167,6 +167,18 @@ export const storeVisitorLocation = async (
   locationData: LocationData,
   sessionId?: string
 ): Promise<string | null> => {
+  // Check if Firebase is configured
+  if (!isFirebaseConfigured() || !db) {
+    console.warn('⚠️ Firebase not configured. Location data not stored.');
+    console.warn('📝 To enable location storage, configure Firebase in .env.local');
+    console.log('📍 Location captured (not stored):', {
+      lat: locationData.latitude,
+      lng: locationData.longitude,
+      city: locationData.city
+    });
+    return null;
+  }
+
   try {
     const visitorData: VisitorData = {
       locationData,
@@ -176,10 +188,10 @@ export const storeVisitorLocation = async (
     };
 
     const docRef = await addDoc(collection(db, 'visitors'), visitorData);
-    console.log('Visitor location stored with ID:', docRef.id);
+    console.log('✅ Visitor location stored with ID:', docRef.id);
     return docRef.id;
   } catch (error) {
-    console.error('Error storing visitor location:', error);
+    console.error('❌ Error storing visitor location:', error);
     return null;
   }
 };
