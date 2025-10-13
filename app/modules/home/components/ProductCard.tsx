@@ -9,7 +9,7 @@ interface ProductCardProps {
 export default function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
   if (viewMode === 'list') {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200 group flex">
+      <div className="bg-white w-[215px] h-[350px] rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200 group flex">
         <div className="relative flex-shrink-0 w-48 h-48">
           <div className="w-full h-full bg-gray-100 flex items-center justify-center">
             <FallbackImage
@@ -66,7 +66,7 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200 group w-[215px] h-[350px] flex flex-col">
+    <div className="bg-white px-2 rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-200 group w-[100%] h-full flex flex-col">
       <div className="relative flex-shrink-0">
         <div className="w-full h-[180px] bg-gray-100 flex items-center justify-center">
           <FallbackImage
@@ -87,7 +87,7 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
         )}
       </div>
       
-      <div className="p-4 flex flex-col flex-grow">
+      <div className="p-2 flex flex-col flex-grow">
         <div className="mb-2">
           <span className="text-xs text-gray-500 uppercase tracking-wide">{product.category}</span>
         </div>
@@ -102,10 +102,10 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
         
         <div className="flex items-center justify-between mt-auto">
           <div className="flex items-center space-x-2">
-            <span className="text-lg font-bold text-black">${product.price}</span>
+            <span className="text-md font-bold text-black">${product.price}</span>
             <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
           </div>
-          <a 
+          {/* <a 
             href={product.source}
             target="_blank" 
             rel="noopener noreferrer"
@@ -115,7 +115,7 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
-          </a>
+          </a> */}
         </div>
       </div>
     </div>
