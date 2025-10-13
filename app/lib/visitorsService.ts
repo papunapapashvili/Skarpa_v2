@@ -1,5 +1,5 @@
 import { collection, getDocs, query, orderBy, limit, where, Timestamp } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, isFirebaseConfigured } from './firebase';
 
 export interface VisitorLocation {
   id: string;
@@ -25,6 +25,11 @@ export interface VisitorLocation {
  * Fetch all visitors from Firestore
  */
 export const getAllVisitors = async (limitCount: number = 1000): Promise<VisitorLocation[]> => {
+  if (!isFirebaseConfigured() || !db) {
+    console.warn('⚠️ Firebase not configured. Cannot fetch visitors.');
+    return [];
+  }
+
   try {
     const visitorsRef = collection(db, 'visitors');
     const q = query(visitorsRef, orderBy('visitTimestamp', 'desc'), limit(limitCount));
@@ -48,6 +53,11 @@ export const getVisitorsByDateRange = async (
   startDate: Date,
   endDate: Date
 ): Promise<VisitorLocation[]> => {
+  if (!isFirebaseConfigured() || !db) {
+    console.warn('⚠️ Firebase not configured. Cannot fetch visitors.');
+    return [];
+  }
+
   try {
     const visitorsRef = collection(db, 'visitors');
     const q = query(
@@ -73,6 +83,11 @@ export const getVisitorsByDateRange = async (
  * Get visitors by country
  */
 export const getVisitorsByCountry = async (country: string): Promise<VisitorLocation[]> => {
+  if (!isFirebaseConfigured() || !db) {
+    console.warn('⚠️ Firebase not configured. Cannot fetch visitors.');
+    return [];
+  }
+
   try {
     const visitorsRef = collection(db, 'visitors');
     const q = query(

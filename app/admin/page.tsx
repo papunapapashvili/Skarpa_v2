@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react';
 import { MapPin, Users, Globe, Clock, LogOut, RefreshCw } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import LoginForm from './components/LoginForm';
+import FirebaseSetupNotice from './components/FirebaseSetupNotice';
 import { getAllVisitors, getVisitorStats, VisitorLocation } from '@/app/lib/visitorsService';
+import { isFirebaseConfigured } from '@/app/lib/firebase';
 
 // Dynamically import map component (client-side only)
 const VisitorsMap = dynamic(() => import('./components/VisitorsMap'), {
@@ -74,6 +76,11 @@ export default function AdminPage() {
       loadVisitorData();
     }
   }, [isAuthenticated]);
+
+  // Show setup notice if Firebase not configured
+  if (!isFirebaseConfigured()) {
+    return <FirebaseSetupNotice />;
+  }
 
   if (!isAuthenticated) {
     return <LoginForm onLogin={handleLogin} error={loginError} />;
