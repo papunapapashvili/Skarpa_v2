@@ -22,7 +22,12 @@ export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [visitors, setVisitors] = useState<VisitorLocation[]>([]);
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<{
+    totalVisits: number;
+    uniqueSessions: number;
+    countries: Array<{ name: string; count: number }>;
+    cities: Array<{ name: string; count: number }>;
+  } | null>(null);
   const [loading, setLoading] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
@@ -187,9 +192,9 @@ export default function AdminPage() {
             <div className="p-4 border-b border-gray-200">
               <h2 className="text-lg font-semibold text-gray-900">Top Countries</h2>
             </div>
-            <div className="p-4">
-              <div className="space-y-3">
-                {stats?.countries?.slice(0, 10).map((country: any, index: number) => (
+             <div className="p-4">
+               <div className="space-y-3">
+                 {stats?.countries?.slice(0, 10).map((country, index: number) => (
                   <div key={country.name} className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium text-gray-500 w-6">
@@ -223,9 +228,9 @@ export default function AdminPage() {
             <div className="p-4 border-b border-gray-200">
               <h2 className="text-lg font-semibold text-gray-900">Top Cities</h2>
             </div>
-            <div className="p-4">
-              <div className="space-y-3">
-                {stats?.cities?.map((city: any, index: number) => (
+             <div className="p-4">
+               <div className="space-y-3">
+                 {stats?.cities?.map((city, index: number) => (
                   <div key={city.name} className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-medium text-gray-500 w-6">

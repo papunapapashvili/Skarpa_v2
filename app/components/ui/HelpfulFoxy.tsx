@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 interface HelpfulFoxyProps {
   isVisible: boolean;
@@ -56,10 +57,12 @@ export const HelpfulFoxy: React.FC<HelpfulFoxyProps> = ({ isVisible, onClose }) 
 
         {/* Foxy Image */}
         <div className="text-center mb-4">
-          <img
+          <Image
             src="/Helpful-foxy.png"
             alt="Helpful Foxy"
             className="w-25 h-25 mx-auto object-contain"
+            width={100}
+            height={100}
           />
         </div>
 
