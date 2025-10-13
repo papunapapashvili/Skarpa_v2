@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 import { allProducts } from '../../data/products';
 import { legoProducts } from '../../data/legoProducts';
 import { Header } from './components/Header';
-import HeroBanner from './components/HeroBanner';
 import CategoryCards from './components/CategoryCards';
 import DealsOfTheDay from './components/DealsOfTheDay';
 import ProductSection from './components/ProductSection';
@@ -13,7 +12,7 @@ import { useGeolocation } from '../../hooks/useGeolocation';
 
 export default function HomePage() {
   // Capture visitor location on page load
-  const { isLocationCaptured, error, loading } = useGeolocation();
+  useGeolocation();
   // Get top products by category
   const electronicProducts = useMemo(() => 
     allProducts.filter(p => p.category === 'Electronics').slice(0, 8), 

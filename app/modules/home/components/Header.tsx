@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, useEffect } from "react";
-import { X, Menu, Search } from "lucide-react";
+import { X, Menu } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 const slogans = [
   "SMART WAY TO SHOP",
@@ -14,12 +14,10 @@ const slogans = [
 ];
 
 export const Header = () => {
-  const router = useRouter();
   const [showBanner, setShowBanner] = useState(true);
   const [isSticky, setIsSticky] = useState(false);
   const [currentSloganIndex, setCurrentSloganIndex] = useState(0);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
 
 
   const toggleDrawer = () => {
@@ -50,13 +48,6 @@ export const Header = () => {
     return () => clearInterval(interval);
   }, [showBanner]);
 
-  // const handleSearch = (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   if (searchQuery.trim()) {
-  //     router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-  //   }
-  // };
-
   return (
     <>
       {/* Top Banner */}
@@ -84,7 +75,7 @@ export const Header = () => {
           <div className="flex items-center justify-between gap-4">
             {/* Logo */}
             <Link href="/" className="flex-shrink-0 h-full w-[100px]">
-              <img 
+              <Image 
                 src="/logo.png" 
                 alt="Logo" 
                 className="h-full w-full"
@@ -233,10 +224,12 @@ export const Header = () => {
         {/* Drawer Footer */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
           <div className="text-center">
-            <img 
+            <Image 
               src="/logo.png" 
               alt="Logo" 
               className="h-8 w-auto mx-auto mb-2"
+              width={100}
+              height={32}
             />
             <p className="text-xs text-gray-500">Smart Way to Shop</p>
           </div>

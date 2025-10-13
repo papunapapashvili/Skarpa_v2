@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 interface LandingProps {
   searchTerm: string;
@@ -66,10 +67,12 @@ export const Landing = ({ searchTerm, onSearchChange }: LandingProps) => {
 
         {/* Foxy Image */}
         <div className="relative mt-8 lg:mt-0 lg:ml-8">
-          <img
+          <Image
             src="/Foxy.png"
             alt="Foxy"
             className="h-48 sm:h-64 md:h-72 lg:h-96 w-auto object-contain drop-shadow-lg"
+            width={384}
+            height={384}
           />
           {/* Floating elements around Foxy */}
           <div className="absolute -top-3 -right-3 w-5 h-5 sm:w-8 sm:h-8 bg-yellow-400 rounded-full animate-bounce"></div>

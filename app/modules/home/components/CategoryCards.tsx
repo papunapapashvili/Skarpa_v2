@@ -1,6 +1,6 @@
 'use client';
 
-import { ShoppingBag, Smartphone, Home, Gamepad2, Shirt, Package } from 'lucide-react';
+import { Smartphone, Home, Gamepad2, Shirt } from 'lucide-react';
 
 const categories = [
   { 
