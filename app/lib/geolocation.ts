@@ -15,7 +15,7 @@ export interface LocationData {
 
 export interface VisitorData {
   locationData: LocationData;
-  visitTimestamp: any;
+  visitTimestamp: unknown;
   sessionId: string;
   pageUrl: string;
 }

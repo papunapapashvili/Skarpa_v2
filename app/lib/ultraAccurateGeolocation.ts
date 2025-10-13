@@ -5,7 +5,6 @@
 
 import { LocationData, storeVisitorLocation, getSessionId } from './geolocation';
 import {
-  ContinuousLocationTracker,
   getEnhancedLocation,
   validateCoordinates,
   reverseGeocode,
@@ -185,7 +184,7 @@ export const captureOptimalLocation = async (): Promise<boolean> => {
   );
 
   // Check if on WiFi (more accurate)
-  const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+  const connection = (navigator as unknown as { connection?: { type?: string; effectiveType?: string } }).connection;
   const isWiFi = connection?.type === 'wifi' || connection?.effectiveType === '4g';
 
   console.log('📱 Device type:', isMobile ? 'Mobile' : 'Desktop');

@@ -14,7 +14,9 @@ export interface VisitorLocation {
     userAgent?: string;
     timestamp?: Date;
   };
-  visitTimestamp: any;
+  visitTimestamp: {
+    toDate?: () => Date;
+  } | null;
   sessionId: string;
   pageUrl: string;
 }
