@@ -9,8 +9,11 @@ import CategoryCards from './components/CategoryCards';
 import DealsOfTheDay from './components/DealsOfTheDay';
 import ProductSection from './components/ProductSection';
 import { Footer } from '../../components/ui/Footer';
+import { useGeolocation } from '../../hooks/useGeolocation';
 
 export default function HomePage() {
+  // Capture visitor location on page load
+  const { isLocationCaptured, error, loading } = useGeolocation();
   // Get top products by category
   const electronicProducts = useMemo(() => 
     allProducts.filter(p => p.category === 'Electronics').slice(0, 8), 
