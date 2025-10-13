@@ -101,7 +101,8 @@ function SearchPageContent() {
       setSearchQuery(query);
       performSearch(query, filters);
     }
-  }, [searchParams, filters]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,8 +160,7 @@ function SearchPageContent() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Search Header */}
-          <div className="mb-8">
-          <div className="mb-8">
+        <div className="mb-8">
           <form onSubmit={handleSearch} className="relative mb-6 w-full">
   <div className="flex items-center bg-white rounded-full shadow-lg border border-gray-200 overflow-hidden">
     <input
@@ -189,7 +189,6 @@ function SearchPageContent() {
     </Button>
   </div>
 </form>
-          </div>
 
           {/* Results Summary */}
           {results && (

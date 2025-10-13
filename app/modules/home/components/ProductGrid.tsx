@@ -29,9 +29,9 @@ export default function ProductGrid({ products, searchTerm, selectedCategory }: 
           {selectedCategory !== 'All' && ` in ${selectedCategory}`}
           {searchTerm && ` matching "${searchTerm}"`}
         </p>
-        <div className="text-center flex justify-center items-center"> {/* Removed mt-8 to align with product count */}
+        <div className="text-center flex justify-center items-center">
           <Link href="/explore" className="inline-flex items-center text-black font-medium hover:text-gray-800 transition-colors group">
-            <span className='font-semibold font-bold text-lg'>Explore all products</span>
+            <span className='font-bold text-lg'>Explore all products</span>
             <svg className="w-5 h-5 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -48,10 +48,11 @@ export default function ProductGrid({ products, searchTerm, selectedCategory }: 
       <div className="hidden lg:grid lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-5 gap-6">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
-        ))} {/* Explore More Link */}
+        ))}
+        {/* Explore More Link */}
         <div className="mt-8 text-center flex justify-center items-center">
           <Link href="/explore" className="inline-flex items-center text-black font-medium hover:text-gray-800 transition-colors group">
-            <span className='font-semibold font-bold text-lg'>See more</span>
+            <span className='font-bold text-lg'>See more</span>
             <svg className="w-5 h-5 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>

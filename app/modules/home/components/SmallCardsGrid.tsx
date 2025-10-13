@@ -19,7 +19,7 @@ export default function SmallCardsGrid({ cards }: SmallCardsGridProps) {
           key={card.title}
           className="bg-white w-full rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer"
         >
-          <Link target='blank' href={card.url}>
+          <Link target='_blank' href={card.url}>
 
           {/* Image Container */}
           <div className="relative h-48 overflow-hidden">

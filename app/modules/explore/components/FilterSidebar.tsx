@@ -125,25 +125,25 @@ export default function FilterSidebar({
           </div>
 
           {/* Price Range */}
-          <div>
+          <div className='w-full'>
             <label className="block text-sm font-medium text-gray-700 mb-3">
               Price Range
             </label>
-            <div className="space-y-3">
-              <div className="flex space-x-2">
+            <div className="space-y-3 w-full">
+              <div className="flex space-x-2 w-full">
                 <input
                   type="number"
                   value={filters.minPrice || ''}
                   onChange={(e) => handlePriceChange('minPrice', Number(e.target.value) || 0)}
                   placeholder="Min"
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent w-[50%]"
                 />
                 <input
                   type="number"
                   value={filters.maxPrice || ''}
                   onChange={(e) => handlePriceChange('maxPrice', Number(e.target.value) || priceRange.max)}
                   placeholder="Max"
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent w-[50%]"
                 />
               </div>
               <div className="text-xs text-gray-500">

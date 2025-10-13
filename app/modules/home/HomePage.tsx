@@ -1,82 +1,108 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useMemo } from 'react';
 import { allProducts } from '../../data/products';
 import { legoProducts } from '../../data/legoProducts';
 import { Header } from './components/Header';
-import { Landing } from './components/Landing';
-import ProductGrid from './components/ProductGrid';
-import BigCardsSection from './components/BigCardsSection';
-import { HelpfulFoxy } from '../../components/ui/HelpfulFoxy';
+import HeroBanner from './components/HeroBanner';
+import CategoryCards from './components/CategoryCards';
+import DealsOfTheDay from './components/DealsOfTheDay';
+import ProductSection from './components/ProductSection';
 import { Footer } from '../../components/ui/Footer';
 
 export default function HomePage() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [showHelpfulFoxy, setShowHelpfulFoxy] = useState(false);
-  const [hasScrolledToGrid, setHasScrolledToGrid] = useState(false);
+  // Get top products by category
+  const electronicProducts = useMemo(() => 
+    allProducts.filter(p => p.category === 'Electronics').slice(0, 8), 
+    []
+  );
+  
+  const fashionProducts = useMemo(() => 
+    allProducts.filter(p => p.category === 'Fashion').slice(0, 8), 
+    []
+  );
+  
+  const toyProducts = useMemo(() => 
+    allProducts.filter(p => p.category === 'Toys').slice(0, 8), 
+    []
+  );
+  
+  const homeProducts = useMemo(() => 
+    allProducts.filter(p => p.category === 'Home & Garden').slice(0, 8), 
+    []
+  );
 
-  const filteredProducts = useMemo(() => {
-    return allProducts.filter(product => {
-      const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           product.description.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = selectedCategory === 'All' || product.category === selectedCategory;
-      return matchesSearch && matchesCategory;
-    });
-  }, [searchTerm, selectedCategory]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      // Check if user has scrolled past the landing section and reached the product grid
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-      
-      // Show Foxy when user scrolls down enough to see the product grid
-      if (scrollY > windowHeight * 0.5 && !hasScrolledToGrid) {
-        setHasScrolledToGrid(true);
-        // Show Foxy after a short delay
-        setTimeout(() => {
-          setShowHelpfulFoxy(true);
-        }, 2000);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [hasScrolledToGrid]);
-
-  const handleCloseFoxy = () => {
-    setShowHelpfulFoxy(false);
-  };
+  // Get newest products
+  const newestProducts = useMemo(() => 
+    [...allProducts].sort((a, b) => b.id.localeCompare(a.id)).slice(0, 8),
+    []
+  );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gray-100">
       <Header />
-      <Landing 
-        searchTerm={searchTerm} 
-        onSearchChange={setSearchTerm} 
-      />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Big Cards Section with Slideshow */}
-        <BigCardsSection featuredProducts={legoProducts} />
+      {/* Hero Banner */}
+      {/* <HeroBanner /> */}
+      
+      {/* Category Cards */}
+      <CategoryCards />
+      
+      {/* Main Content */}
+      <main className="space-y-8 pb-12">
+        {/* Today's Deals */}
+        <DealsOfTheDay products={allProducts} />
         
-        {/* Search and Filter Section */}
-        <div className="mt-16">
-          
-          <ProductGrid 
-            products={filteredProducts}
-            searchTerm={searchTerm}
-            selectedCategory={selectedCategory}
+        {/* LEGO Featured Section */}
+        <ProductSection 
+          title="LEGO Collections" 
+          products={legoProducts} 
+          viewAllLink="/explore?category=Toys"
+        />
+        
+        {/* Electronics Section */}
+        {electronicProducts.length > 0 && (
+          <ProductSection 
+            title="Electronics" 
+            products={electronicProducts} 
+            viewAllLink="/explore?category=Electronics"
           />
-        </div>
+        )}
+        
+        {/* New Arrivals */}
+        <ProductSection 
+          title="New Arrivals" 
+          products={newestProducts} 
+          viewAllLink="/explore?sort=newest"
+        />
+        
+        {/* Fashion Section */}
+        {fashionProducts.length > 0 && (
+          <ProductSection 
+            title="Fashion & Apparel" 
+            products={fashionProducts} 
+            viewAllLink="/explore?category=Fashion"
+          />
+        )}
+        
+        {/* Toys Section */}
+        {toyProducts.length > 0 && (
+          <ProductSection 
+            title="Toys & Games" 
+            products={toyProducts} 
+            viewAllLink="/explore?category=Toys"
+          />
+        )}
+        
+        {/* Home & Garden Section */}
+        {homeProducts.length > 0 && (
+          <ProductSection 
+            title="Home & Garden" 
+            products={homeProducts} 
+            viewAllLink="/explore?category=Home%20%26%20Garden"
+          />
+        )}
       </main>
-
-      {/* Helpful Foxy Component */}
-      <HelpfulFoxy 
-        isVisible={showHelpfulFoxy} 
-        onClose={handleCloseFoxy} 
-      />
       
       {/* Footer */}
       <Footer />

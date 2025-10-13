@@ -1,9 +1,11 @@
 import React from 'react';
 import { Footer } from '../components/ui/Footer';
+import { Header } from '../modules/home/components/Header';
 
 export default function OurMessagePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <Header />
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-20">
         <div className="container mx-auto px-6 text-center">
@@ -18,7 +20,7 @@ export default function OurMessagePage() {
 
       {/* Main Content */}
       <div className="container mx-auto px-6 py-16">
-        
+
         {/* Mission Statement */}
         <section className="mb-20">
           <div className="text-center mb-12">

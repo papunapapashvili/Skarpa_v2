@@ -1,4 +1,4 @@
-# DiscountHub Scraper Backend
+# Skarpa Scraper Backend
 
 A Python backend service that scrapes discounted products from Mihouse.ge using Playwright and provides a REST API for the frontend.
 

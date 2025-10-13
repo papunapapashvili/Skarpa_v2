@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from "react";
-import { X, Menu } from "lucide-react";
+import { X, Menu, Search } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -19,6 +19,7 @@ export const Header = () => {
   const [isSticky, setIsSticky] = useState(false);
   const [currentSloganIndex, setCurrentSloganIndex] = useState(0);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
 
   const toggleDrawer = () => {
@@ -49,6 +50,13 @@ export const Header = () => {
     return () => clearInterval(interval);
   }, [showBanner]);
 
+  // const handleSearch = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   if (searchQuery.trim()) {
+  //     router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+  //   }
+  // };
+
   return (
     <>
       {/* Top Banner */}
@@ -68,98 +76,95 @@ export const Header = () => {
 
       {/* Main Header */}
       <header 
-        className={`bg-white border-b border-gray-200 transition-all duration-200 ${
+        className={`bg-gray-900 transition-all duration-200 ${
           isSticky ? "fixed top-0 left-0 right-0 z-50 shadow-sm" : ""
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <img 
-              src="/logo.png" 
-              alt="Logo" 
-              className="h-25 w-auto"
-            />
-          </div>
-
-          {/* Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            <Link 
-              href="/" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              HOME
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center justify-between gap-4">
+            {/* Logo */}
+            <Link href="/" className="flex-shrink-0 h-full w-[100px]">
+              <img 
+                src="/logo.png" 
+                alt="Logo" 
+                className="h-full w-full"
+                width={100}
+                height={100}
+              />
             </Link>
-            <a 
-              href="/explore" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              EXPLORE
-            </a>
-            <a 
-              href="/search" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              SEARCH
-            </a>
-            {/* <a 
-              href="#" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              MEN
-            </a>
-            <a 
-              href="#" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              KIDS
-            </a> */}
-            <a 
-              href="/our-message" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              OUR MESSAGE
-            </a>
-            {/* <a 
-              href="/about-us" 
-              className="text-gray-600 hover:text-black transition-colors text-sm tracking-wide"
-            >
-              POLICIES
-            </a> */}
-          </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden">
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="text-gray-600 hover:text-black"
-              onClick={toggleDrawer}
-            >
-              <Menu className="h-6 w-6" />
-            </Button>
+            {/* Search Bar - Amazon Style */}
+            {/* <form onSubmit={handleSearch} className="flex-1 max-w-2xl hidden md:flex">
+              <div className="flex w-full">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search for products..."
+                  className="flex-1 px-4 py-2 rounded-l-md border-none focus:outline-none text-gray-900"
+                />
+                <button
+                  type="submit"
+                  className="bg-orange-400 hover:bg-orange-500 px-4 py-2 rounded-r-md transition-colors"
+                >
+                  <Search className="h-5 w-5 text-gray-900" />
+                </button>
+              </div>
+            </form> */}
+
+            {/* Navigation Links */}
+            <nav className="hidden lg:flex items-center space-x-6">
+              <Link 
+                href="/" 
+                className="text-white hover:text-black-400 transition-colors text-sm font-medium"
+              >
+                Home
+              </Link>
+              <a 
+                href="/explore" 
+                className="text-white hover:text-black-400 transition-colors text-sm font-medium"
+              >
+                Explore
+              </a>
+              <a 
+                href="/our-message" 
+                className="text-white hover:text-black-400 transition-colors text-sm font-medium"
+              >
+                About
+              </a>
+            </nav>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="text-white hover:text-orange-400"
+                onClick={toggleDrawer}
+              >
+                <Menu className="h-6 w-6" />
+              </Button>
+            </div>
           </div>
 
-          {/* Right Actions */}
-          {/* <div className="flex items-center space-x-4">
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="text-gray-600 hover:text-black"
-              onClick={handleSearchClick}
-            >
-              <Search className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="text-gray-600 hover:text-black">
-              <User className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="text-gray-600 hover:text-black">
-              <Heart className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="text-gray-600 hover:text-black">
-              <ShoppingBag className="h-5 w-5" />
-            </Button>
-          </div> */}
+          {/* Mobile Search */}
+          {/* <form onSubmit={handleSearch} className="md:hidden mt-3">
+            <div className="flex w-full">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search for products..."
+                className="flex-1 px-4 py-2 rounded-l-md border-none focus:outline-none text-gray-900"
+              />
+              <button
+                type="submit"
+                className="bg-orange-400 hover:bg-orange-500 px-4 py-2 rounded-r-md transition-colors"
+              >
+                <Search className="h-5 w-5 text-gray-900" />
+              </button>
+            </div>
+          </form> */}
         </div>
       </header>
 
@@ -197,31 +202,31 @@ export const Header = () => {
         <nav className="flex flex-col p-4 space-y-4">
           <Link 
             href="/" 
-            className="text-gray-600 hover:text-black transition-colors text-base py-2 border-b border-gray-100"
+            className="text-gray-700 hover:text-orange-500 transition-colors text-base py-2 border-b border-gray-100"
             onClick={closeDrawer}
           >
-            HOME
+            Home
           </Link>
           <a 
             href="/explore" 
-            className="text-gray-600 hover:text-black transition-colors text-base py-2 border-b border-gray-100"
+            className="text-gray-700 hover:text-orange-500 transition-colors text-base py-2 border-b border-gray-100"
             onClick={closeDrawer}
           >
-            EXPLORE
+            Explore
           </a>
           <a 
             href="/search" 
-            className="text-gray-600 hover:text-black transition-colors text-base py-2 border-b border-gray-100"
+            className="text-gray-700 hover:text-orange-500 transition-colors text-base py-2 border-b border-gray-100"
             onClick={closeDrawer}
           >
-            SEARCH
+            Search
           </a>
           <a 
             href="/our-message" 
-            className="text-gray-600 hover:text-black transition-colors text-base py-2 border-b border-gray-100"
+            className="text-gray-700 hover:text-orange-500 transition-colors text-base py-2 border-b border-gray-100"
             onClick={closeDrawer}
           >
-            OUR MESSAGE
+            About Us
           </a>
         </nav>
 
